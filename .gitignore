@@ -1,0 +1,15 @@
+# Claude Code local files (never commit)
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Runtime output
+typed_text.txt
+
+# Recorded dataset + trained model (regenerable per user).
+# Uncomment these if you'd rather NOT publish your personal gesture data/model:
+# data/
+# sign_model.joblib
