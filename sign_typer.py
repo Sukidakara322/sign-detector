@@ -4,7 +4,7 @@ Sign typer: compose a string from hand signs, live.
 Two modes (toggle with the 't' key, or the MODE control gesture in LETTER mode):
   NUMBER  - rule-based finger counting: 1 hand 0-5, 2 hands 0-10.
   LETTER  - your trained custom alphabet from sign_model.joblib
-            (letters A-Z plus control gestures SPACE / BACKSP / MODE).
+            (letters A-Z plus control gestures SPACE / BACKSP / CLEAR / MODE).
 
 Typing works by DWELL-TO-COMMIT:
   hold a sign steady -> a progress bar fills -> one character is committed ->
@@ -102,6 +102,8 @@ class Typer:
             self.text += " "
         elif label == "BACKSP":
             self.text = self.text[:-1]
+        elif label == "CLEAR":
+            self.text = ""
         elif label == "MODE":
             self.mode = "LETTER" if self.mode == "NUMBER" else "NUMBER"
         else:

@@ -22,7 +22,7 @@ you touch the keyboard is when telling the app which letter you are recording.
   - one hand -> **0-5**
   - two hands -> **0-10** (total fingers, e.g. 8 = 5 + 3, 10 = all ten fingers)
 - **Letter mode** - recognize a **custom alphabet you record yourself**, plus control
-  gestures for **space**, **backspace**, and **mode-switch**.
+  gestures for **space**, **backspace**, **clear**, and **mode-switch**.
 - **Type by holding** - hold a sign steady and it commits one character (with a progress
   bar), then locks so it doesn't repeat until you change the sign.
 - **Save** the composed text to a file.
@@ -41,7 +41,7 @@ MediaPipe HandLandmarker   ->  21 landmarks per hand
 Feature normalization      ->  position/size-independent vector
    |
    +-- Number mode: finger-counting rules     ->  "0".."10"
-   +-- Letter mode: trained KNN classifier     ->  "A".."Z" / SPACE / BACKSP / MODE
+   +-- Letter mode: trained KNN classifier     ->  "A".."Z" / SPACE / BACKSP / CLEAR / MODE
    |
    v
 Dwell-to-commit typing     ->  builds the output string
@@ -70,7 +70,8 @@ This is where you teach the app your alphabet. (Numbers do not need training.)
 
 1. **Pick the sign you are about to show** with the keyboard:
    - `a`-`z` -> letter **A-Z**
-   - `[` -> **SPACE**, `]` -> **BACKSPACE**, `\` -> **MODE** (control gestures)
+   - `[` -> **SPACE**, `]` -> **BACKSPACE**, `\` -> **MODE**, `-` -> **CLEAR**
+     (control gestures)
 
    The selected class is shown top-left.
 2. **Form the sign** with one or two hands.

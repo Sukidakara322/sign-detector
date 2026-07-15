@@ -173,7 +173,7 @@ class App:
         live = len(st["buffer"]) if st["recording"] else 0
         cv2.putText(frame, f"Class: {st['class']}    saved: {saved}   this take: {live}",
                     (12, 32), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
-        cv2.putText(frame, "Keyboard: a-z = letter,  [ = SPACE  ] = BACKSP  \\ = MODE",
+        cv2.putText(frame, "Keys: a-z=letter  [=SPACE  ]=BACKSP  \\=MODE  -=CLEAR",
                     (12, 62), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (180, 180, 180), 1)
 
         # live hand-count indicator (top-right) — key feedback for two-hand signs

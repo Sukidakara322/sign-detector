@@ -8,6 +8,7 @@ Workflow:
         [            -> control gesture SPACE
         ]            -> control gesture BACKSP (backspace)
         \\            -> control gesture MODE  (switch number/letter mode)
+        -            -> control gesture CLEAR (erase the whole line)
      The current class is shown top-left.
   3. Form the sign with one or two hands, then press  r  to start recording.
      Hold the sign steady while it captures; wiggle/rotate slightly and move
@@ -28,7 +29,8 @@ import handcore as hc
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 CSV_PATH = os.path.join(DATA_DIR, "gestures.csv")
 
-CONTROL_KEYS = {ord("["): "SPACE", ord("]"): "BACKSP", ord("\\"): "MODE"}
+CONTROL_KEYS = {ord("["): "SPACE", ord("]"): "BACKSP", ord("\\"): "MODE",
+                ord("-"): "CLEAR"}
 
 
 def append_rows(path, label, feature_rows):
